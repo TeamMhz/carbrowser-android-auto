@@ -4,6 +4,9 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -17,7 +20,16 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew --no-daemon assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk CarBrowser.apk
       - uses: actions/upload-artifact@v4
         with:
           name: CarBrowser-apk
-          path: app/build/outputs/apk/release/*.apk
+          path: CarBrowser.apk
+      - name: Publish "latest" release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest CarBrowser.apk --title "CarBrowser (latest build)" \
+            --notes "APK ล่าสุดจาก ${GITHUB_SHA::7} — ติดตั้งเองแล้วเปิด Unknown sources ใน Android Auto"

@@ -15,11 +15,23 @@ android {
         versionName = "1.0"
     }
 
+    // Fixed personal key (sideload only, private repo) so every build can update the installed app.
+    signingConfigs {
+        create("sideload") {
+            storeFile = file("carbrowser.jks")
+            storePassword = "carbrowser"
+            keyAlias = "carbrowser"
+            keyPassword = "carbrowser"
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
-            // Signed with the debug key so the release APK can be sideloaded directly.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("sideload")
+        }
+        debug {
+            signingConfig = signingConfigs.getByName("sideload")
         }
     }
     compileOptions {

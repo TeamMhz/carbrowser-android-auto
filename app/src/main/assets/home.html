@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CarBrowser</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #101318; color: #fff;
+    font-family: sans-serif; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px; padding: 24px; box-sizing: border-box; height: 100%; align-content: center; }
+  a { display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 10px; min-height: 150px; border-radius: 20px; color: #fff; text-decoration: none;
+    font-size: 26px; font-weight: bold; }
+  .yt { background: #d32f2f; } .ytm { background: #7b1fa2; }
+  .g { background: #1565c0; } .w { background: #455a64; }
+  .icon { font-size: 54px; line-height: 1; }
+</style>
+</head>
+<body>
+<div class="grid">
+  <a class="yt" href="https://m.youtube.com/"><span class="icon">▶</span>YouTube</a>
+  <a class="ytm" href="https://music.youtube.com/"><span class="icon">♫</span>YouTube Music</a>
+  <a class="g" href="https://www.google.com/"><span class="icon">G</span>Google</a>
+  <a class="w" href="https://th.wikipedia.org/"><span class="icon">W</span>Wikipedia</a>
+</div>
+</body>
+</html>
